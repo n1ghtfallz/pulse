@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Background Cover Blur -->
+        <div class="bg-cover" id="bgCover"></div>
+
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <img src="PulseWhite.png" alt="" class="logo">
+                <span class="logo-text">Pulse</span>
+            </div>
+            <nav class="topbar-nav">
+                <button class="tab active" data-view="search">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+                        <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span data-i18n="search">Поиск</span>
+                </button>
+                <button class="tab" data-view="queue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+                    </svg>
+                    <span data-i18n="queue">Очередь</span>
+                </button>
+                <button class="tab" data-view="wave">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18V5l12-2v13" />
+                        <circle cx="6" cy="18" r="3" />
+                        <circle cx="18" cy="16" r="3" />
+                    </svg>
+                    <span data-i18n="myWave">Моя волна</span>
+                </button>
+                <button class="tab" data-view="history">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    <span data-i18n="history">История</span>
+                </button>
+                <button class="tab" data-view="playlists">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                        <line x1="12" y1="22.08" x2="12" y2="12" />
+                    </svg>
+                    <span data-i18n="playlists">Плейлисты</span>
+                </button>
+                <button class="tab" data-view="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+                    </svg>
+                    <span data-i18n="settings">Настройки</span>
+                </button>
+            </nav>
+            <div class="topbar-right">
+                <div class="dropzone" id="dropZone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Split Layout -->
+        <main class="main">
+            <!-- Left: Now Playing -->
+            <section class="now-playing">
+                <div class="cover-wrap">
+                    <div class="cover" id="mainCover">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5">
+                            <path d="M9 18V5l12-2v13" />
+                            <circle cx="6" cy="18" r="3" />
+                            <circle cx="18" cy="16" r="3" />
+                        </svg>
+                    </div>
+                    <div class="cover-glow" id="coverGlow"></div>
+                </div>
+
+                <div class="track-meta">
+                    <h1 class="track-title" id="trackTitle">Выберите трек</h1>
+                    <p class="track-artist" id="trackArtist">—</p>
+                </div>
+
+                <div class="player-bar">
+                    <span class="time" id="curTime">0:00</span>
+                    <div class="progress" id="progressBar">
+                        <div class="progress-bg"></div>
+                        <div class="progress-fill" id="progressFill"></div>
+                        <div class="progress-dot" id="progressDot"></div>
+                    </div>
+                    <span class="time" id="totalTime">0:00</span>
+                </div>
+
+                <div class="controls">
+                    <button class="ctrl" id="shuffleBtn" title="Перемешать">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 3 21 3 21 8" />
+                            <line x1="4" y1="20" x2="21" y2="3" />
+                            <polyline points="21 16 21 21 16 21" />
+                            <line x1="15" y1="15" x2="21" y2="21" />
+                            <line x1="4" y1="4" x2="9" y2="9" />
+                        </svg>
+                    </button>
+                    <button class="ctrl" id="prevBtn" title="Назад">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="19 20 9 12 19 4 19 20" />
+                            <rect x="5" y="4" width="2" height="16" />
+                        </svg>
+                    </button>
+                    <button class="ctrl ctrl-main" id="playBtn" title="Воспроизвести">
+                        <svg viewBox="0 0 24 24" fill="currentColor" class="i-play">
+                            <polygon points="5 3 19 12 5 21 5 3" />
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor" class="i-pause">
+                            <rect x="6" y="4" width="4" height="16" />
+                            <rect x="14" y="4" width="4" height="16" />
+                        </svg>
+                    </button>
+                    <button class="ctrl" id="nextBtn" title="Далее">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5 4 15 12 5 20 5 4" />
+                            <rect x="17" y="4" width="2" height="16" />
+                        </svg>
+                    </button>
+                    <button class="ctrl" id="repeatBtn" title="Повтор">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="17 1 21 5 17 9" />
+                            <path d="M3 11V9a4 4 0 014-4h14" />
+                            <polyline points="7 23 3 19 7 15" />
+                            <path d="M21 13v2a4 4 0 01-4 4H3" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="extras">
+                    <button class="extra-btn" id="likeBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                        </svg>
+                    </button>
+                    <div class="volume">
+                        <button class="extra-btn" id="volBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="vol-on">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07" />
+                            </svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="vol-off">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                <line x1="23" y1="9" x2="17" y2="15" />
+                                <line x1="17" y1="9" x2="23" y2="15" />
+                            </svg>
+                        </button>
+                        <div class="vol-bar" id="volBar">
+                            <div class="vol-fill" id="volFill"></div>
+                        </div>
+                    </div>
+                    <button class="extra-btn" id="lyricsBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                    </button>
+                    <button class="extra-btn" id="fsBtn" title="На весь экран">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3" />
+                        </svg>
+                    </button>
+                </div>
+
+                <canvas id="visualizer"></canvas>
+            </section>
+
+            <!-- Right: Content -->
+            <section class="content">
+                <!-- Search View -->
+                <div class="view active" id="v-search">
+                    <div class="search-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+                            <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Трек, альбом или артист...">
+                    </div>
+                    <div class="filters">
+                        <button class="pill active" data-type="track">Треки</button>
+                        <button class="pill" data-type="album">Альбомы</button>
+                        <button class="pill" data-type="artist">Артисты</button>
+                    </div>
+                    <div class="list" id="searchList">
+                        <div class="empty">
+                            <p>Найди свою музыку</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Queue View -->
+                <div class="view" id="v-queue">
+                    <h2 class="view-title">Очередь воспроизведения</h2>
+                    <div class="list" id="queueList">
+                        <div class="empty">
+                            <p>Очередь пуста</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wave View -->
+                <div class="view" id="v-wave">
+                    <div class="view-head">
+                        <h2 class="view-title">Моя волна</h2>
+                        <button class="btn-pill" id="loadWave">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 4v6h-6" />
+                                <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10" />
+                            </svg>
+                            Загрузить
+                        </button>
+                    </div>
+                    <div class="list" id="waveList">
+                        <div class="empty">
+                            <p>Нажмите "Загрузить" для рекомендаций</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History View -->
+                <div class="view" id="v-history">
+                    <h2 class="view-title">История</h2>
+                    <div class="list" id="historyList">
+                        <div class="empty">
+                            <p>История пуста</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Playlists View -->
+                <div class="view" id="v-playlists">
+                    <h2 class="view-title">Плейлисты</h2>
+                    <div class="playlist-import">
+                        <div class="search-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
+                                <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
+                            </svg>
+                            <input type="text" id="playlistUrl"
+                                placeholder="Ссылка на плейлист ЯМ или ID (users/123/playlists/456)">
+                            <button class="btn-import" id="importPlaylist">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                                    <polyline points="7 10 12 15 17 10" />
+                                    <line x1="12" y1="15" x2="12" y2="3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="section-title">Мои плейлисты</h3>
+                    <div class="list" id="myPlaylists">
+                        <div class="empty">
+                            <p>Загрузите плейлист по ссылке</p>
+                        </div>
+                    </div>
+                    <h3 class="section-title" style="margin-top: 24px">Избранное</h3>
+                    <button class="btn-pill" id="loadLikes" style="margin-bottom: 16px">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                        </svg>
+                        Загрузить избранное
+                    </button>
+                    <div class="list" id="likesList">
+                        <div class="empty">
+                            <p>Нажмите кнопку выше</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings View -->
+                <div class="view" id="v-settings">
+                    <h2 class="view-title">Настройки</h2>
+                    <div class="settings">
+                        <div class="setting-card">
+                            <h3><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                    <path d="M7 11V7a5 5 0 0110 0v4" />
+                                </svg> <span data-i18n="yandexMusic">Яндекс.Музыка</span></h3>
+
+                            <!-- Account Status -->
+                            <div id="accountStatus" class="account-status">
+                                <div class="account-not-logged">
+                                    <p class="status-text" data-i18n="notAuthorized">Не авторизован</p>
+                                </div>
+                            </div>
+
+                            <!-- Login Button -->
+                            <button class="btn-yandex" id="yandexLogin">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                                </svg>
+                                <span data-i18n="loginViaYandex">Войти через Яндекс</span>
+                            </button>
+
+                            <div class="divider">
+                                <span data-i18n="orPasteTokenManually">или вставьте токен вручную</span>
+                            </div>
+
+                            <div class="field">
+                                <label data-i18n="oauthToken">OAuth Token</label>
+                                <input type="password" id="tokenInput" placeholder="Вставьте токен..."
+                                    data-i18n-placeholder="pasteToken">
+                            </div>
+                            <div class="btn-row">
+                                <button class="btn-white" id="saveToken" data-i18n="save">Сохранить</button>
+                                <button class="btn-logout" id="logoutBtn" style="display: none;"
+                                    data-i18n="logout">Выйти</button>
+                            </div>
+                        </div>
+                        <div class="setting-card">
+                            <h3><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M3 18v-6a9 9 0 0118 0v6" />
+                                    <path
+                                        d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z" />
+                                </svg> <span data-i18n="lastfm">Last.fm</span></h3>
+                            <div class="field">
+                                <label data-i18n="apiKey">API Key</label>
+                                <input type="text" id="lfmKey" placeholder="API Key">
+                            </div>
+                            <div class="field">
+                                <label data-i18n="secret">Secret</label>
+                                <input type="password" id="lfmSecret" placeholder="Secret">
+                            </div>
+                            <button class="btn-white" id="saveLastfm" data-i18n="save">Сохранить</button>
+                        </div>
+                        <div class="setting-card">
+                            <h3><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="3" />
+                                    <path
+                                        d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+                                </svg> <span data-i18n="interface">Интерфейс</span></h3>
+                            <label class="toggle">
+                                <input type="checkbox" id="optGray">
+                                <span></span>
+                                <span data-i18n="bwMode">Ч/Б режим</span>
+                            </label>
+                            <label class="toggle">
+                                <input type="checkbox" id="optVis" checked>
+                                <span></span>
+                                <span data-i18n="visualizer">Визуализатор</span>
+                            </label>
+                            <label class="toggle">
+                                <input type="checkbox" id="optCross" checked>
+                                <span></span>
+                                <span data-i18n="crossfade">Кроссфейд</span>
+                            </label>
+                            <div class="field" style="margin-top: 16px;">
+                                <label data-i18n="language">Язык</label>
+                                <select id="langSelect" class="lang-select">
+                                    <option value="ru">Русский</option>
+                                    <option value="en">English</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modals -->
+        <div class="modal" id="lyricsModal">
+            <div class="modal-content">
+                <button class="modal-x" id="closeLyrics">✕</button>
+                <h3>Текст песни</h3>
+                <div class="modal-scroll" id="lyricsText"></div>
+            </div>
+        </div>
+
+        <div class="modal" id="artistModal">
+            <div class="modal-content">
+                <button class="modal-x" id="closeArtist">✕</button>
+                <div class="artist-card" id="artistCard"></div>
+            </div>
+        </div>
+
+        <!-- Login Overlay -->
+        <div class="login-overlay" id="loginOverlay">
+            <div class="login-modal">
+                <h2>🎵 <span data-i18n="welcomeToPulse">Добро пожаловать в Pulse</span></h2>
+                <p data-i18n="loginDescription">Войдите через Яндекс, чтобы получить доступ к миллионам треков,
+                    плейлистам и персональным рекомендациям</p>
+                <button class="btn-yandex" id="loginModalBtn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                    </svg>
+                    <span data-i18n="loginViaYandex">Войти через Яндекс</span>
+                </button>
+                <button class="btn-skip" id="skipLoginBtn" data-i18n="skipLocalOnly">Пропустить (только локальные
+                    файлы)</button>
+            </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
